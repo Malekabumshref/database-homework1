@@ -74,13 +74,18 @@ CALL add_order();
 SELECT * FROM Orders WHERE order_id = 107;
 SELECT * FROM Order_Items WHERE order_id = 107;
 
+
 -- Q1.5 ACID
--- Atomicity: all steps of a transaction succeed together or none are applied
---   (e.g. a bank transfer: debit and credit both happen, or neither).
--- Consistency: a transaction moves the database from one valid state to another,
---   respecting all constraints.
--- Isolation: concurrent transactions don't see each other's uncommitted changes.
--- Durability: once committed, changes survive crashes and power failures.
+-- ACID are four rules that make database transactions reliable.
+-- Atomicity: a transaction is all or nothing. If one step fails, ROLLBACK
+--   cancels everything, like in my add_order procedure.
+-- Consistency: the database must follow its rules (like primary keys),
+--   so the data stays valid before and after a transaction.
+-- Isolation: transactions that run at the same time don't mix with each
+--   other, each one works as if it is alone.
+-- Durability: after COMMIT, the changes are saved permanently even if
+--   the system crashes.
+
 
 -- Q2 Cumulative sum with a window function
 CREATE TABLE demand (day INT, qty INT);
